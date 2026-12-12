@@ -2,10 +2,11 @@ name: prices-hourly
 
 # 毎時: お気に入りに登録された日程だけ価格を更新（数分で完了）
 # 値下がりを検知したら（設定していれば）メール通知する
+#
+# 起動は Cloudflare Workers の定時実行（cloudflare/・毎時 15 分）から workflow_dispatch で行う。
+# GitHub の schedule は使わない（公開リポジトリは 60 日 push が無いと止められ、混む時間は実行が飛ばされるため）。
 
 on:
-  schedule:
-    - cron: "15 * * * *"
   workflow_dispatch:
 
 concurrency:

@@ -2,10 +2,11 @@ name: prices-nightly
 
 # 毎晩 3:00 JST (18:00 UTC): 向こう1年分をフル更新（人数1〜4名）
 # 所要 約1.5〜2時間（楽天レートリミット遵守のため1リクエスト1.6秒間隔）
+#
+# 起動は Cloudflare Workers の定時実行（cloudflare/・18:00 UTC）から workflow_dispatch で行う。
+# GitHub の schedule は使わない（公開リポジトリは 60 日 push が無いと止められ、混む時間は実行が遅れるため）。
 
 on:
-  schedule:
-    - cron: "0 18 * * *"
   workflow_dispatch:
 
 concurrency:

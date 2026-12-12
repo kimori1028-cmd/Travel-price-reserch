@@ -1,0 +1,22 @@
+# フサキ価格モニターの定時起動役（Cloudflare Workers の Cron Triggers）
+# GitHub Actions の prices-hourly / prices-nightly を workflow_dispatch で起動するだけ。
+# 価格の取得と Supabase への書き込みは今までどおり GitHub Actions の中で行う。
+name = "fusaki-price-cron"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false   # 外から開ける URL は作らない（定時実行だけ）
+
+[triggers]
+# 時刻は UTC。15 * * * * = 毎時 15 分 / 0 18 * * * = 毎晩 3:00 JST
+crons = ["15 * * * *", "0 18 * * *"]
+
+[vars]
+REPO = "kimori1028-cmd/Travel-price-reserch"
+REF = "claude/new-session-us2v94"
+
+[observability]
+enabled = true
+
+# 秘密の値（wrangler secret put GH_TOKEN で登録・ここには書かない）
+# GH_TOKEN: fine-grained personal access token
+#   対象リポジトリ: Travel-price-reserch だけ / 権限: Actions = Read and write

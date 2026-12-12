@@ -11,7 +11,7 @@
 - 仕様書（元の要件）: [docs/spec.md](docs/spec.md)
 - **汎用仕様書（他アプリへの応用テンプレート）: [docs/REUSABLE_SPEC.md](docs/REUSABLE_SPEC.md)**
 - **セットアップ手順: [docs/SETUP.md](docs/SETUP.md)** ← 最初にここを読む
-- 構成: GitHub Actions（バッチ）→ Supabase（DB/認証）← Vercel（フロント）
+- 構成: Cloudflare Workers（定時起動）→ GitHub Actions（バッチ）→ Supabase（DB/認証）← Vercel（フロント）
 
 | ディレクトリ | 内容 |
 |---|---|
@@ -20,6 +20,7 @@
 | `config/room_grades.json` | 監視対象ホテル・部屋グレード判定設定 |
 | `supabase/schema.sql` | DBスキーマ + RLS（Supabase SQL Editorで実行） |
 | `.github/workflows/` | 毎時（直近60日）+ 毎晩（1年分）の自動取得 |
+| `cloudflare/` | 上の 2 本を毎時・毎晩に起動する定時実行（GitHub の schedule は使わない） |
 
 ### ローカルでの確認
 
